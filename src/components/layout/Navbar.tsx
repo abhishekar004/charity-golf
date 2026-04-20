@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
-import { Trophy, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 
 export function Navbar() {
   const { user, profile, signOut } = useAuth();
