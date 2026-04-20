@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-body: "DM Sans", sans-serif;
+  
+  --color-charcoal-950: #050505;
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-800: #121212;
+  --color-charcoal-700: #1a1a1a;
+  --color-charcoal-400: #888888;
+  --color-charcoal-300: #aaaaaa;
+  --color-charcoal-100: #e5e5e5;
+  
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c59520;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUps 1s ease-out forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUps {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  body {
+    @apply bg-charcoal-950 text-charcoal-300 font-body antialiased transition-colors duration-500;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(197, 149, 32, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.03) 0%, transparent 40%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white mb-2;
+  }
+}
+
+.glass-card {
+  @apply bg-charcoal-900/40 backdrop-blur-md border border-charcoal-800 hover:border-gold-500/30 transition-all duration-300;
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse at center, rgba(197, 149, 32, 0.15) 0%, transparent 70%);
+}
